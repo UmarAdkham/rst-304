@@ -1,0 +1,24 @@
+import { Pool } from "pg";
+import dotenv from 'dotenv';
+dotenv.config();
+
+//Connection to PG Database
+const pool = new Pool({
+	host: process.env.HOST,
+	port: process.env.PORT,
+	user: process.env.USER,
+	password: process.env.PASSWORD,
+	database: process.env.DATABASE,
+});
+
+pool
+	.connect()
+	.then(() => {
+		console.log("Ma'lumotlar omboriga ulandik");
+	})
+	.catch((err) => {
+		console.log("Ma'lumotlar omboriga ulanishda muammo yuz berdi");
+		console.log(err);
+	});
+
+export default pool;
