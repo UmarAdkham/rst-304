@@ -7,7 +7,7 @@ app.use(cors());
 app.use(express.json());
 
 // API
-app.post('/food', async (req, res) => {
+app.post('/', async (req, res) => {
 	const { title, price, cuisine } = req.body;
 	try {
 		const result = await pool.query(
@@ -21,7 +21,7 @@ app.post('/food', async (req, res) => {
 	}
 });
 
-app.get('/food', async (req, res) => {
+app.get('/', async (req, res) => {
 	try {
 		const result = await pool.query('SELECT * FROM food');
 		res.json(result.rows);
@@ -31,7 +31,7 @@ app.get('/food', async (req, res) => {
 	}
 });
 
-app.get('/food/:id', async (req, res) => {
+app.get('/:id', async (req, res) => {
 	const { id } = req.params;
 	try {
 		const result = await pool.query('SELECT * FROM food WHERE id = $1', [id]);
