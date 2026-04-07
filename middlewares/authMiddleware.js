@@ -10,12 +10,12 @@ export const auth = (req, res, next) => {
     }
     const token = headers.split(" ")[1];
 
-    const isValid = jwt.verify(token, process.env.SECRET_WORD);
-    console.log(isValid);
-    if (!isValid) {
+    const userPayload = jwt.verify(token, process.env.SECRET_WORD);
+    if (!userPayload) {
       res.json({ message: "Invalid token" });
       return;
     }
+    req.user = userPayload
     next();
   } catch (error) {
 		console.log(error)

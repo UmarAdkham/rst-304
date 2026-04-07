@@ -10,6 +10,7 @@ const pool = new Pool({
 	password: process.env.PASSWORD,
 	database: process.env.DATABASE,
 });
+// aksjdnaskjndjka
 
 pool
 	.connect()
